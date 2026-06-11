@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Rate Monitor</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            color: #00ff66;
+            font-family: monospace;
+        }
+
+        .container {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .bpm {
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px #00ff66;
+        }
+
+        h2 {
+            color: #00ff66;
+        }
+
+        img {
+            width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            border: 2px solid #00ff66;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="bpm">
+        ❤️ BPM: <span id="bpm">0</span>
+    </div>
+
+    <h2>LIVE CAMERA</h2>
+
+    <img src="/video_feed" alt="Live Camera Feed">
+
+</div>
+
+<script>
+async function fetchBPM() {
+    try {
+        const res = await fetch('/bpm');
+        const data = await res.json();
+
+        document.getElementById('bpm').innerText = data.bpm;
+    } catch (error) {
+        console.log("BPM fetch error:", error);
+    }
+}
+
+setInterval(fetchBPM, 1000);
+fetchBPM();
+</script>
+
+</body>
+</html>
